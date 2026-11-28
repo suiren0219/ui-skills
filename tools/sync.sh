@@ -11,8 +11,10 @@
 #   CLI_HOME_SKILLS  默认 /d/zcode/cli-home/skills
 #   AGENTS_SKILLS    默认 ~/.agents/skills
 #
-# 注意：nexioui-lib 由本仓库直接维护（上游是 HaoZai000/NexioUI 只读源），
-# 不经本脚本同步；本机没有它的源目录。新增此类「仓库自维护」skill 时在此登记。
+# 仓库直接维护的 skill（不经本脚本同步，不反向写入本机）：
+#   nexioui-lib         上游 HaoZai000/NexioUI 的只读源码参考
+#   hyperchanger-motion 上游 ColdP/HyperChanger 的只读源码参考
+# 新增此类 skill 时在此登记；下方同步列表只包含本机维护的五份副本。
 
 set -euo pipefail
 

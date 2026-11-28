@@ -80,6 +80,16 @@ if (nexiouiSource.resolve("build.gradle.kts").exists()) {
 
 它和 `nexio-ui` 同属 Miuix 设计语言，但分别落在 Web 与 Compose 两侧，组件形态差异明显（Shadow 有无、圆角档位、动效机制），目前没有合并依据。若后续要沉淀成 skill，应作为独立的 `miuix-web`，而不是并入 `nexio-ui`。
 
+## HyperChanger · hyperchanger-motion
+
+**程度：源码参考，尚未接入用户项目。** 此项记录第三方研究来源，不计入上面“深度落地 / 局部应用 / 仅参考”的个人项目使用分级。
+
+- 上游：[ColdP/HyperChanger](https://github.com/ColdP/HyperChanger)，固定提交 `9c9597ef1a021a0cb7ced1460d109b8f7b88835b`（2026-11-28），著作权声明为 `Copyright 2026 btm_m`。
+- 已提炼应用内卡片/偏好行到页面的共享视图转场：统一进度、源几何、页面栈、退出覆盖层、手势取消与中途反向；接入说明见 [`hyperchanger-motion`](hyperchanger-motion/SKILL.md)。
+- 动效与现有 UI skill 分工独立；系统锁屏、通知中心及桌面 Hook 不在普通应用接入范围。
+- 验证范围：固定版本的只读静态源码审查；没有构建 HyperChanger，没有在用户项目中接入，也没有实机性能、流畅度或录屏验收。
+- 展示素材：本次不新增截图或录屏。后续真实接入后，再按项目记录使用程度、运行证据与 `showcase/` 素材。
+
 ## 备注
 
 - 使用程度按项目当前代码状态判断，后续改动可能改变结论。

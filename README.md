@@ -12,6 +12,7 @@
 | [`czero-ui`](czero-ui/SKILL.md) | CZero（Xocio/CZero）官方截图实测取色 | 工具型数据卡流：浅灰底白卡、超大纯黑数字、状态 tint 卡；含 App 页面与桌面 widget 两套规范 | [课表页](showcase/czero-ui/schedule.png) |
 | [`nexio-ui`](nexio-ui/SKILL.md) | [NexioSchedule](https://github.com/suiren0219/NexioSchedule) 工程真实源码 | Miuix 设置页体系：20dp 连续圆角卡、胶囊按钮、CardExpand 淡入渐变、柔光玻璃/磨砂 | [设置页](showcase/nexio-ui/mcp-service.png) |
 | [`nexioui-lib`](nexioui-lib/SKILL.md) | [HaoZai000/NexioUI](https://github.com/HaoZai000/NexioUI) 控件库源码（Apache-2.0） | 库层规范：`NexioTheme` 语义色板、按压高光替代水波纹、弹簧动效、液态玻璃 backdrop；与 `nexio-ui` 分工见该 skill 首页 | — |
+| [`hyperchanger-motion`](hyperchanger-motion/SKILL.md) | [ColdP/HyperChanger](https://github.com/ColdP/HyperChanger) 固定提交源码分析（AGPL-3.0） | Compose 应用内共享视图/一镜到底转场：源卡片到页面、统一进度、返回与退出覆盖层生命周期；不涉及系统 Hook | — |
 | [`fruit-flavor-design`](fruit-flavor-design/SKILL.md) | Apple Human Interface Guidelines | 全平台 UI/UX 总纲：工作流、平台差异、Design Tokens、组件状态清单、质量红线 | 贯穿各项目，无独立截图 |
 | [`rust-desktop-ui`](rust-desktop-ui/SKILL.md) | GPUI Kit / egui / Slint / Iced / Tauri 官方仓库 | Rust 桌面应用：GUI 框架选型、历史记录与托盘设计、交付验证边界 | — |
 
@@ -33,6 +34,8 @@
 1. 用户点名某个具体设计语言（「CZeroX 风格」「KSU 风格」「Nexio 风格」）→ 对应 skill 的实测值优先；
 2. 没点名 → `fruit-flavor-design` 的 HIG 理念打底，落到项目已有的设计语言（Miuix / Material 3），不强行换库；
 3. 具体 skill 与总纲冲突时，以具体 skill 的实测取值为准，各 skill 的红线章节已写明这条规则。
+
+`hyperchanger-motion` 只补充跨页面动效与生命周期，沿用现有视觉规范。它可以搭配任一设计语言，不覆盖配色、排版或组件库选择。
 
 ## 共同约定
 
@@ -60,6 +63,7 @@ ui-skills/
 │   └── assets/                # 官方截图基准
 ├── nexio-ui/SKILL.md
 ├── nexioui-lib/               # 上游控件库规范，含 references/tokens|components|motion
+├── hyperchanger-motion/       # 一镜到底动效，含 references/integration|motion|sources
 ├── fruit-flavor-design/SKILL.md
 ├── rust-desktop-ui/SKILL.md
 ├── showcase/                  # 实作截图，不参与 skill 加载
@@ -71,7 +75,7 @@ ui-skills/
 
 ## 隔离与维护
 
-- **仓库是分发副本**：skill 的权威版本在本机源目录，改完用 `tools/sync.sh` 单向复制过来，不要把仓库里的改动反向覆盖回本机。
+- **按维护来源隔离**：最初五份 skill 从本机源目录经 `tools/sync.sh` 单向复制；`nexioui-lib` 与 `hyperchanger-motion` 由本仓库直接维护，不在脚本覆盖列表中。仓库改动不会自动写回本机或修改其他项目。
 - **skill 自包含**：每个目录只依赖自身文件；跨 skill 的引用只出现在「冲突裁决」文字里，不加载对方的文件。
 - **截图不进 skill**：`showcase/` 与 skill 目录分离，避免素材体积影响 skill 加载，也避免把项目细节混进通用规范。
 - **发布前脱敏**：`sync.sh` 会把 skill 正文里的本机项目路径替换为公开仓库地址；新增内容若含本地路径，提交前要检查。
@@ -81,6 +85,8 @@ ui-skills/
 
 本仓库自撰的规范文本采用 MIT，见 [LICENSE](LICENSE)。
 
-各 skill 中引用的第三方项目（KernelSU、KernelSU-Next、SukiSU-Ultra、CZero、Miuix、NexioUI、SoftGlass 等）版权归各自作者所有；本仓库**未复制上游源码**，只写独立撰写的规范描述与实测数值。
+各 skill 中引用的第三方项目（KernelSU、KernelSU-Next、SukiSU-Ultra、CZero、Miuix、NexioUI、SoftGlass、HyperChanger 等）版权归各自作者所有；规范文本以独立描述、参数记录与来源索引为主。第三方资源的权利仍归原作者。
+
+`hyperchanger-motion` 固定分析 HyperChanger 的 `9c9597ef` 提交；该版本 NOTICE 声明组合分发采用 AGPL-3.0，原创文件保留 AGPL-3.0-or-later。此 skill 未附带上游源码；后续直接移植代码时须另查文件头、LICENSE 与 NOTICE，不能以本仓库文本的 MIT 声明替代。
 
 `nexioui-lib` 描述的上游 NexioUI 采用 Apache-2.0，其 `NOTICE` 另声明部分视觉与动效参数参考了小米 HyperOS / COUI，相关权利归小米集团，商用需自行确认授权。该约束同样适用于本仓库中与 NexioUI 相关的条目。
