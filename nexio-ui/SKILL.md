@@ -12,9 +12,20 @@ description: >-
 
 # Nexio UI 设计语言（源码实测版）
 
-基准仓库：`NexioSchedule`（https://github.com/suiren0219/NexioSchedule，分支 `feat/island-auth-local-mcp` 实测）。
+基准仓库：`NexioSchedule`（原 fork `suiren0219/NexioSchedule` 已归档；现行整合源码在 [`suiren0219/gdust-v2`](https://github.com/suiren0219/gdust-v2) 的 `nexio/` 目录，`feat/island-auth-local-mcp` 快照实测）。
 三层结构：`miuix/`（Miuix 组件库，Apache-2.0 上游 + 定制）→ `ui-shared/`（跨平台页面与自研组件）→ 平台宿主（androidApp / desktopApp / ios / ohos）。
 **写任何界面之前先读本文件的「坑清单」**；所有取值都来自当前源码，不要凭感觉发明尺寸。
+
+上游生态（HaoZai000，各仓独立发布、均未归档）：
+
+| 仓库 | 定位 |
+| --- | --- |
+| [NexioSchedule](https://github.com/HaoZai000/NexioSchedule) | 主 App（本 skill 的观感来源） |
+| [NexioUI](https://github.com/HaoZai000/NexioUI) | Compose Multiplatform 控件库，见 `nexioui-lib` skill |
+| [SoftGlass](https://github.com/HaoZai000/SoftGlass) | 液态玻璃 / 柔光玻璃库，应用层玻璃效果的底座 |
+| [edu-ai-dock](https://github.com/HaoZai000/edu-ai-dock) / [edu-auth-dock](https://github.com/HaoZai000/edu-auth-dock) | 教务相关配套服务 |
+
+即：上游按「主 App + 控件库 + 玻璃库 + 配套服务」多仓分离，本地整合把跨端工程收进 `gdust-v2/nexio/` 单仓，收敛程度高于上游。
 
 ## 1. 设计理念
 

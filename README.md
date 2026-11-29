@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [`ksu-ui`](ksu-ui/SKILL.md) | KernelSU 官方 / KernelSU-Next / SukiSU-Ultra 三家 Compose 源码 | root 管理器风格：Monet 动态色 + AMOLED、实底状态卡、StatusTag 徽章、液态玻璃悬浮底栏 | [管理面板](showcase/ksu-ui/dashboard.png) |
 | [`czero-ui`](czero-ui/SKILL.md) | CZero（Xocio/CZero）官方截图实测取色 | 工具型数据卡流：浅灰底白卡、超大纯黑数字、状态 tint 卡；含 App 页面与桌面 widget 两套规范 | [课表页](showcase/czero-ui/schedule.png) |
-| [`nexio-ui`](nexio-ui/SKILL.md) | [NexioSchedule](https://github.com/suiren0219/NexioSchedule) 工程真实源码 | Miuix 设置页体系：20dp 连续圆角卡、胶囊按钮、CardExpand 淡入渐变、柔光玻璃/磨砂 | [设置页](showcase/nexio-ui/mcp-service.png) |
+| [`nexio-ui`](nexio-ui/SKILL.md) | [NexioSchedule](https://github.com/suiren0219/gdust-v2/tree/main/nexio) 工程真实源码（旧 fork 已归档，现行在 `gdust-v2/nexio/`） | Miuix 设置页体系：20dp 连续圆角卡、胶囊按钮、CardExpand 淡入渐变、柔光玻璃/磨砂 | [设置页](showcase/nexio-ui/mcp-service.png) |
 | [`nexioui-lib`](nexioui-lib/SKILL.md) | [HaoZai000/NexioUI](https://github.com/HaoZai000/NexioUI) 控件库源码（Apache-2.0） | 库层规范：`NexioTheme` 语义色板、按压高光替代水波纹、弹簧动效、液态玻璃 backdrop；与 `nexio-ui` 分工见该 skill 首页 | — |
 | [`hyperchanger-motion`](hyperchanger-motion/SKILL.md) | [ColdP/HyperChanger](https://github.com/ColdP/HyperChanger) 固定提交源码分析（AGPL-3.0） | Compose 应用内共享视图/一镜到底转场：源卡片到页面、统一进度、返回与退出覆盖层生命周期；不涉及系统 Hook | — |
 | [`fruit-flavor-design`](fruit-flavor-design/SKILL.md) | Apple Human Interface Guidelines | 全平台 UI/UX 总纲：工作流、平台差异、Design Tokens、组件状态清单、质量红线 | 贯穿各项目，无独立截图 |

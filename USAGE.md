@@ -15,7 +15,7 @@
 | 项目 | Skill | 程度 | 落地范围 |
 | --- | --- | --- | --- |
 | [gdust-v2](https://github.com/suiren0219/gdust-v2) 广科课程表 | `czero-ui` | 深度落地 | App 页面 + 九款桌面小部件 |
-| [NexioSchedule](https://github.com/suiren0219/NexioSchedule) 课程表 | `nexio-ui` / `nexioui-lib` | 深度落地 | 设置页组件库、动效、柔光玻璃；已接入 NexioUI 复合构建 |
+| [NexioSchedule](https://github.com/suiren0219/gdust-v2/tree/main/nexio) 课程表（旧 fork 已归档，现行在 `gdust-v2/nexio/`） | `nexio-ui` / `nexioui-lib` | 深度落地 | 设置页组件库、动效、柔光玻璃；已接入 NexioUI 复合构建 |
 | [astrbot_plugin_github_bridge](https://github.com/suiren0219/astrbot_plugin_github_bridge) | `ksu-ui` | 深度落地（Web 移植） | Dashboard 全套 token 与组件 |
 | [astrbot_plugin_schedule_lite](https://github.com/suiren0219/astrbot_plugin_schedule_lite) | 无 | 独立实现 | Miuix / HyperOS 视觉规范的 Web 移植 |
 
