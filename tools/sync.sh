@@ -36,6 +36,26 @@ sanitize() {
   fi
 }
 
+# 在独立子 shell 中脱敏，复制或比较失败时也清理本次临时副本。
+check_skill() (
+  local name="$1" src="$2" tmp output status=0
+  tmp="$(mktemp -d)"
+  trap 'rm -rf -- "$tmp"' EXIT
+  cp -rL "$src/." "$tmp/"
+  sanitize "$tmp/SKILL.md"
+
+  output="$(diff -rq "$tmp" "$REPO_ROOT/$name" 2>&1)" || status=$?
+  case "$status" in
+    0) echo "ok    $name" ;;
+    1)
+      echo "diff  $name"
+      printf '%s\n' "$output" | sed 's/^/      /'
+      ;;
+    *) printf '%s\n' "$output" >&2 ;;
+  esac
+  exit "$status"
+)
+
 sync_skill() {
   local name="$1" src="$2"
   if [[ ! -d "$src" ]]; then
@@ -44,19 +64,8 @@ sync_skill() {
   fi
 
   if [[ $CHECK -eq 1 ]]; then
-    # 在临时副本上做同样的脱敏，避免把“已发布版本”误报为差异
-    local tmp
-    tmp="$(mktemp -d)"
-    cp -rL "$src/." "$tmp/"
-    sanitize "$tmp/SKILL.md"
-    if diff -rq "$tmp" "$REPO_ROOT/$name" >/dev/null 2>&1; then
-      echo "ok    $name"
-    else
-      echo "diff  $name"
-      diff -rq "$tmp" "$REPO_ROOT/$name" 2>&1 | sed 's/^/      /'
-    fi
-    rm -rf "$tmp"
-    return 0
+    check_skill "$name" "$src"
+    return
   fi
 
   mkdir -p "$REPO_ROOT/$name"
