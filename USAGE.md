@@ -40,7 +40,7 @@
 - 卡内条件内容统一走 `CardExpand`：高度 spring + 淡入 180ms + 模糊进出不对称。
 - 柔光玻璃独立为 `com.haooz.softglass` 库，页面层只注入 `GlassBackdrop`，无壁纸或无 shader 时退回纯色表面。
 - 提交记录可见「nexioui 组件迁移」「外观页开关改用 SwitchPreference」等演进。
-- 文档：`docs/SOFTGLASS_LIBRARY_PLAN.md`、`docs/hyperos-glass-token.md`
+- 文档（位于 `gdust-v2/nexio/`）：`docs/SOFTGLASS_LIBRARY_PLAN.md`、`docs/hyperos-glass-token.md`
 
 ### 与 `nexioui-lib` 的关系
 
@@ -82,7 +82,7 @@ if (nexiouiSource.resolve("build.gradle.kts").exists()) {
 
 ## HyperChanger · hyperchanger-motion
 
-**程度：源码参考，尚未接入用户项目。** 此项记录第三方研究来源，不计入上面“深度落地 / 局部应用 / 仅参考”的个人项目使用分级。
+**程度：源码参考，尚未接入用户项目。** 此项记录第三方研究来源，不计入上面「深度落地 / 局部应用 / 仅参考」的个人项目使用分级。
 
 - 上游：[ColdP/HyperChanger](https://github.com/ColdP/HyperChanger)，固定提交 `9c9597ef1a021a0cb7ced1460d109b8f7b88835b`（2026-11-28），著作权声明为 `Copyright 2026 btm_m`。
 - 已提炼应用内卡片/偏好行到页面的共享视图转场：统一进度、源几何、页面栈、退出覆盖层、手势取消与中途反向；接入说明见 [`hyperchanger-motion`](hyperchanger-motion/SKILL.md)。
